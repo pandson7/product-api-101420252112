@@ -1,0 +1,1649 @@
+{
+ "Resources": {
+  "ProductApiVpc2025101501186B12C350": {
+   "Type": "AWS::EC2::VPC",
+   "Properties": {
+    "CidrBlock": "10.0.0.0/16",
+    "EnableDnsHostnames": true,
+    "EnableDnsSupport": true,
+    "InstanceTenancy": "default",
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "ProductApiStack-202510150118/ProductApiVpc-202510150118"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "ProductApiStack-202510150118/ProductApiVpc-202510150118/Resource"
+   }
+  },
+  "ProductApiVpc202510150118PublicSubnet1SubnetA58630A6": {
+   "Type": "AWS::EC2::Subnet",
+   "Properties": {
+    "AvailabilityZone": "us-east-1a",
+    "CidrBlock": "10.0.0.0/18",
+    "MapPublicIpOnLaunch": true,
+    "Tags": [
+     {
+      "Key": "aws-cdk:subnet-name",
+      "Value": "Public"
+     },
+     {
+      "Key": "aws-cdk:subnet-type",
+      "Value": "Public"
+     },
+     {
+      "Key": "Name",
+      "Value": "ProductApiStack-202510150118/ProductApiVpc-202510150118/PublicSubnet1"
+     }
+    ],
+    "VpcId": {
+     "Ref": "ProductApiVpc2025101501186B12C350"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "ProductApiStack-202510150118/ProductApiVpc-202510150118/PublicSubnet1/Subnet"
+   }
+  },
+  "ProductApiVpc202510150118PublicSubnet1RouteTableFE141AEF": {
+   "Type": "AWS::EC2::RouteTable",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "ProductApiStack-202510150118/ProductApiVpc-202510150118/PublicSubnet1"
+     }
+    ],
+    "VpcId": {
+     "Ref": "ProductApiVpc2025101501186B12C350"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "ProductApiStack-202510150118/ProductApiVpc-202510150118/PublicSubnet1/RouteTable"
+   }
+  },
+  "ProductApiVpc202510150118PublicSubnet1RouteTableAssociation43BC71FC": {
+   "Type": "AWS::EC2::SubnetRouteTableAssociation",
+   "Properties": {
+    "RouteTableId": {
+     "Ref": "ProductApiVpc202510150118PublicSubnet1RouteTableFE141AEF"
+    },
+    "SubnetId": {
+     "Ref": "ProductApiVpc202510150118PublicSubnet1SubnetA58630A6"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "ProductApiStack-202510150118/ProductApiVpc-202510150118/PublicSubnet1/RouteTableAssociation"
+   }
+  },
+  "ProductApiVpc202510150118PublicSubnet1DefaultRoute5BD67BFF": {
+   "Type": "AWS::EC2::Route",
+   "Properties": {
+    "DestinationCidrBlock": "0.0.0.0/0",
+    "GatewayId": {
+     "Ref": "ProductApiVpc202510150118IGW52428F20"
+    },
+    "RouteTableId": {
+     "Ref": "ProductApiVpc202510150118PublicSubnet1RouteTableFE141AEF"
+    }
+   },
+   "DependsOn": [
+    "ProductApiVpc202510150118VPCGW9545E2F1"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "ProductApiStack-202510150118/ProductApiVpc-202510150118/PublicSubnet1/DefaultRoute"
+   }
+  },
+  "ProductApiVpc202510150118PublicSubnet1EIPB1E7F88B": {
+   "Type": "AWS::EC2::EIP",
+   "Properties": {
+    "Domain": "vpc",
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "ProductApiStack-202510150118/ProductApiVpc-202510150118/PublicSubnet1"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "ProductApiStack-202510150118/ProductApiVpc-202510150118/PublicSubnet1/EIP"
+   }
+  },
+  "ProductApiVpc202510150118PublicSubnet1NATGatewayCD1C9499": {
+   "Type": "AWS::EC2::NatGateway",
+   "Properties": {
+    "AllocationId": {
+     "Fn::GetAtt": [
+      "ProductApiVpc202510150118PublicSubnet1EIPB1E7F88B",
+      "AllocationId"
+     ]
+    },
+    "SubnetId": {
+     "Ref": "ProductApiVpc202510150118PublicSubnet1SubnetA58630A6"
+    },
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "ProductApiStack-202510150118/ProductApiVpc-202510150118/PublicSubnet1"
+     }
+    ]
+   },
+   "DependsOn": [
+    "ProductApiVpc202510150118PublicSubnet1DefaultRoute5BD67BFF",
+    "ProductApiVpc202510150118PublicSubnet1RouteTableAssociation43BC71FC"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "ProductApiStack-202510150118/ProductApiVpc-202510150118/PublicSubnet1/NATGateway"
+   }
+  },
+  "ProductApiVpc202510150118PublicSubnet2SubnetDD3750CF": {
+   "Type": "AWS::EC2::Subnet",
+   "Properties": {
+    "AvailabilityZone": "us-east-1b",
+    "CidrBlock": "10.0.64.0/18",
+    "MapPublicIpOnLaunch": true,
+    "Tags": [
+     {
+      "Key": "aws-cdk:subnet-name",
+      "Value": "Public"
+     },
+     {
+      "Key": "aws-cdk:subnet-type",
+      "Value": "Public"
+     },
+     {
+      "Key": "Name",
+      "Value": "ProductApiStack-202510150118/ProductApiVpc-202510150118/PublicSubnet2"
+     }
+    ],
+    "VpcId": {
+     "Ref": "ProductApiVpc2025101501186B12C350"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "ProductApiStack-202510150118/ProductApiVpc-202510150118/PublicSubnet2/Subnet"
+   }
+  },
+  "ProductApiVpc202510150118PublicSubnet2RouteTable14E82A60": {
+   "Type": "AWS::EC2::RouteTable",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "ProductApiStack-202510150118/ProductApiVpc-202510150118/PublicSubnet2"
+     }
+    ],
+    "VpcId": {
+     "Ref": "ProductApiVpc2025101501186B12C350"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "ProductApiStack-202510150118/ProductApiVpc-202510150118/PublicSubnet2/RouteTable"
+   }
+  },
+  "ProductApiVpc202510150118PublicSubnet2RouteTableAssociationDA8B12FE": {
+   "Type": "AWS::EC2::SubnetRouteTableAssociation",
+   "Properties": {
+    "RouteTableId": {
+     "Ref": "ProductApiVpc202510150118PublicSubnet2RouteTable14E82A60"
+    },
+    "SubnetId": {
+     "Ref": "ProductApiVpc202510150118PublicSubnet2SubnetDD3750CF"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "ProductApiStack-202510150118/ProductApiVpc-202510150118/PublicSubnet2/RouteTableAssociation"
+   }
+  },
+  "ProductApiVpc202510150118PublicSubnet2DefaultRoute9B99B95B": {
+   "Type": "AWS::EC2::Route",
+   "Properties": {
+    "DestinationCidrBlock": "0.0.0.0/0",
+    "GatewayId": {
+     "Ref": "ProductApiVpc202510150118IGW52428F20"
+    },
+    "RouteTableId": {
+     "Ref": "ProductApiVpc202510150118PublicSubnet2RouteTable14E82A60"
+    }
+   },
+   "DependsOn": [
+    "ProductApiVpc202510150118VPCGW9545E2F1"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "ProductApiStack-202510150118/ProductApiVpc-202510150118/PublicSubnet2/DefaultRoute"
+   }
+  },
+  "ProductApiVpc202510150118PrivateSubnet1SubnetAF9DBC2F": {
+   "Type": "AWS::EC2::Subnet",
+   "Properties": {
+    "AvailabilityZone": "us-east-1a",
+    "CidrBlock": "10.0.128.0/18",
+    "MapPublicIpOnLaunch": false,
+    "Tags": [
+     {
+      "Key": "aws-cdk:subnet-name",
+      "Value": "Private"
+     },
+     {
+      "Key": "aws-cdk:subnet-type",
+      "Value": "Private"
+     },
+     {
+      "Key": "Name",
+      "Value": "ProductApiStack-202510150118/ProductApiVpc-202510150118/PrivateSubnet1"
+     }
+    ],
+    "VpcId": {
+     "Ref": "ProductApiVpc2025101501186B12C350"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "ProductApiStack-202510150118/ProductApiVpc-202510150118/PrivateSubnet1/Subnet"
+   }
+  },
+  "ProductApiVpc202510150118PrivateSubnet1RouteTable20960029": {
+   "Type": "AWS::EC2::RouteTable",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "ProductApiStack-202510150118/ProductApiVpc-202510150118/PrivateSubnet1"
+     }
+    ],
+    "VpcId": {
+     "Ref": "ProductApiVpc2025101501186B12C350"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "ProductApiStack-202510150118/ProductApiVpc-202510150118/PrivateSubnet1/RouteTable"
+   }
+  },
+  "ProductApiVpc202510150118PrivateSubnet1RouteTableAssociation32E3FF7B": {
+   "Type": "AWS::EC2::SubnetRouteTableAssociation",
+   "Properties": {
+    "RouteTableId": {
+     "Ref": "ProductApiVpc202510150118PrivateSubnet1RouteTable20960029"
+    },
+    "SubnetId": {
+     "Ref": "ProductApiVpc202510150118PrivateSubnet1SubnetAF9DBC2F"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "ProductApiStack-202510150118/ProductApiVpc-202510150118/PrivateSubnet1/RouteTableAssociation"
+   }
+  },
+  "ProductApiVpc202510150118PrivateSubnet1DefaultRouteB416E586": {
+   "Type": "AWS::EC2::Route",
+   "Properties": {
+    "DestinationCidrBlock": "0.0.0.0/0",
+    "NatGatewayId": {
+     "Ref": "ProductApiVpc202510150118PublicSubnet1NATGatewayCD1C9499"
+    },
+    "RouteTableId": {
+     "Ref": "ProductApiVpc202510150118PrivateSubnet1RouteTable20960029"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "ProductApiStack-202510150118/ProductApiVpc-202510150118/PrivateSubnet1/DefaultRoute"
+   }
+  },
+  "ProductApiVpc202510150118PrivateSubnet2Subnet4003CE15": {
+   "Type": "AWS::EC2::Subnet",
+   "Properties": {
+    "AvailabilityZone": "us-east-1b",
+    "CidrBlock": "10.0.192.0/18",
+    "MapPublicIpOnLaunch": false,
+    "Tags": [
+     {
+      "Key": "aws-cdk:subnet-name",
+      "Value": "Private"
+     },
+     {
+      "Key": "aws-cdk:subnet-type",
+      "Value": "Private"
+     },
+     {
+      "Key": "Name",
+      "Value": "ProductApiStack-202510150118/ProductApiVpc-202510150118/PrivateSubnet2"
+     }
+    ],
+    "VpcId": {
+     "Ref": "ProductApiVpc2025101501186B12C350"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "ProductApiStack-202510150118/ProductApiVpc-202510150118/PrivateSubnet2/Subnet"
+   }
+  },
+  "ProductApiVpc202510150118PrivateSubnet2RouteTable4C24A61D": {
+   "Type": "AWS::EC2::RouteTable",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "ProductApiStack-202510150118/ProductApiVpc-202510150118/PrivateSubnet2"
+     }
+    ],
+    "VpcId": {
+     "Ref": "ProductApiVpc2025101501186B12C350"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "ProductApiStack-202510150118/ProductApiVpc-202510150118/PrivateSubnet2/RouteTable"
+   }
+  },
+  "ProductApiVpc202510150118PrivateSubnet2RouteTableAssociation4363C193": {
+   "Type": "AWS::EC2::SubnetRouteTableAssociation",
+   "Properties": {
+    "RouteTableId": {
+     "Ref": "ProductApiVpc202510150118PrivateSubnet2RouteTable4C24A61D"
+    },
+    "SubnetId": {
+     "Ref": "ProductApiVpc202510150118PrivateSubnet2Subnet4003CE15"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "ProductApiStack-202510150118/ProductApiVpc-202510150118/PrivateSubnet2/RouteTableAssociation"
+   }
+  },
+  "ProductApiVpc202510150118PrivateSubnet2DefaultRouteABD9F4D3": {
+   "Type": "AWS::EC2::Route",
+   "Properties": {
+    "DestinationCidrBlock": "0.0.0.0/0",
+    "NatGatewayId": {
+     "Ref": "ProductApiVpc202510150118PublicSubnet1NATGatewayCD1C9499"
+    },
+    "RouteTableId": {
+     "Ref": "ProductApiVpc202510150118PrivateSubnet2RouteTable4C24A61D"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "ProductApiStack-202510150118/ProductApiVpc-202510150118/PrivateSubnet2/DefaultRoute"
+   }
+  },
+  "ProductApiVpc202510150118IGW52428F20": {
+   "Type": "AWS::EC2::InternetGateway",
+   "Properties": {
+    "Tags": [
+     {
+      "Key": "Name",
+      "Value": "ProductApiStack-202510150118/ProductApiVpc-202510150118"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "ProductApiStack-202510150118/ProductApiVpc-202510150118/IGW"
+   }
+  },
+  "ProductApiVpc202510150118VPCGW9545E2F1": {
+   "Type": "AWS::EC2::VPCGatewayAttachment",
+   "Properties": {
+    "InternetGatewayId": {
+     "Ref": "ProductApiVpc202510150118IGW52428F20"
+    },
+    "VpcId": {
+     "Ref": "ProductApiVpc2025101501186B12C350"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "ProductApiStack-202510150118/ProductApiVpc-202510150118/VPCGW"
+   }
+  },
+  "ProductApiVpc202510150118RestrictDefaultSecurityGroupCustomResourceE5565AC1": {
+   "Type": "Custom::VpcRestrictDefaultSG",
+   "Properties": {
+    "ServiceToken": {
+     "Fn::GetAtt": [
+      "CustomVpcRestrictDefaultSGCustomResourceProviderHandlerDC833E5E",
+      "Arn"
+     ]
+    },
+    "DefaultSecurityGroupId": {
+     "Fn::GetAtt": [
+      "ProductApiVpc2025101501186B12C350",
+      "DefaultSecurityGroup"
+     ]
+    },
+    "Account": "438431148052"
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "ProductApiStack-202510150118/ProductApiVpc-202510150118/RestrictDefaultSecurityGroupCustomResource/Default"
+   }
+  },
+  "CustomVpcRestrictDefaultSGCustomResourceProviderRole26592FE0": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Version": "2012-10-17",
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ]
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Sub": "arn:${AWS::Partition}:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+     }
+    ],
+    "Policies": [
+     {
+      "PolicyName": "Inline",
+      "PolicyDocument": {
+       "Version": "2012-10-17",
+       "Statement": [
+        {
+         "Effect": "Allow",
+         "Action": [
+          "ec2:AuthorizeSecurityGroupIngress",
+          "ec2:AuthorizeSecurityGroupEgress",
+          "ec2:RevokeSecurityGroupIngress",
+          "ec2:RevokeSecurityGroupEgress"
+         ],
+         "Resource": [
+          {
+           "Fn::Join": [
+            "",
+            [
+             "arn:aws:ec2:us-east-1:438431148052:security-group/",
+             {
+              "Fn::GetAtt": [
+               "ProductApiVpc2025101501186B12C350",
+               "DefaultSecurityGroup"
+              ]
+             }
+            ]
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "ProductApiStack-202510150118/Custom::VpcRestrictDefaultSGCustomResourceProvider/Role"
+   }
+  },
+  "CustomVpcRestrictDefaultSGCustomResourceProviderHandlerDC833E5E": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": "cdk-hnb659fds-assets-438431148052-us-east-1",
+     "S3Key": "7fa1e366ee8a9ded01fc355f704cff92bfd179574e6f9cfee800a3541df1b200.zip"
+    },
+    "Timeout": 900,
+    "MemorySize": 128,
+    "Handler": "__entrypoint__.handler",
+    "Role": {
+     "Fn::GetAtt": [
+      "CustomVpcRestrictDefaultSGCustomResourceProviderRole26592FE0",
+      "Arn"
+     ]
+    },
+    "Runtime": "nodejs22.x",
+    "Description": "Lambda function for removing all inbound/outbound rules from the VPC default security group"
+   },
+   "DependsOn": [
+    "CustomVpcRestrictDefaultSGCustomResourceProviderRole26592FE0"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "ProductApiStack-202510150118/Custom::VpcRestrictDefaultSGCustomResourceProvider/Handler",
+    "aws:asset:path": "asset.7fa1e366ee8a9ded01fc355f704cff92bfd179574e6f9cfee800a3541df1b200",
+    "aws:asset:property": "Code"
+   }
+  },
+  "DbSecurityGroup20251015011828BF1E58": {
+   "Type": "AWS::EC2::SecurityGroup",
+   "Properties": {
+    "GroupDescription": "Security group for Product API database",
+    "SecurityGroupEgress": [
+     {
+      "CidrIp": "255.255.255.255/32",
+      "Description": "Disallow all traffic",
+      "FromPort": 252,
+      "IpProtocol": "icmp",
+      "ToPort": 86
+     }
+    ],
+    "VpcId": {
+     "Ref": "ProductApiVpc2025101501186B12C350"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "ProductApiStack-202510150118/DbSecurityGroup-202510150118/Resource"
+   }
+  },
+  "DbSecurityGroup202510150118fromProductApiStack202510150118LambdaSecurityGroup2025101501181ED8B623330640F6DD71": {
+   "Type": "AWS::EC2::SecurityGroupIngress",
+   "Properties": {
+    "Description": "Allow Lambda access to MySQL",
+    "FromPort": 3306,
+    "GroupId": {
+     "Fn::GetAtt": [
+      "DbSecurityGroup20251015011828BF1E58",
+      "GroupId"
+     ]
+    },
+    "IpProtocol": "tcp",
+    "SourceSecurityGroupId": {
+     "Fn::GetAtt": [
+      "LambdaSecurityGroup202510150118AC767FBF",
+      "GroupId"
+     ]
+    },
+    "ToPort": 3306
+   },
+   "Metadata": {
+    "aws:cdk:path": "ProductApiStack-202510150118/DbSecurityGroup-202510150118/from ProductApiStack202510150118LambdaSecurityGroup2025101501181ED8B623:3306"
+   }
+  },
+  "LambdaSecurityGroup202510150118AC767FBF": {
+   "Type": "AWS::EC2::SecurityGroup",
+   "Properties": {
+    "GroupDescription": "Security group for Product API Lambda functions",
+    "SecurityGroupEgress": [
+     {
+      "CidrIp": "0.0.0.0/0",
+      "Description": "Allow all outbound traffic by default",
+      "IpProtocol": "-1"
+     }
+    ],
+    "VpcId": {
+     "Ref": "ProductApiVpc2025101501186B12C350"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "ProductApiStack-202510150118/LambdaSecurityGroup-202510150118/Resource"
+   }
+  },
+  "DbCredentials20251015011895D6720D": {
+   "Type": "AWS::SecretsManager::Secret",
+   "Properties": {
+    "Description": "Database credentials for Product API",
+    "GenerateSecretString": {
+     "ExcludeCharacters": "\"@/\\",
+     "GenerateStringKey": "password",
+     "SecretStringTemplate": "{\"username\":\"admin\"}"
+    }
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "ProductApiStack-202510150118/DbCredentials-202510150118/Resource"
+   }
+  },
+  "DbCredentials202510150118Attachment0D6F69AA": {
+   "Type": "AWS::SecretsManager::SecretTargetAttachment",
+   "Properties": {
+    "SecretId": {
+     "Ref": "DbCredentials20251015011895D6720D"
+    },
+    "TargetId": {
+     "Ref": "ProductDatabase202510150118E7F31009"
+    },
+    "TargetType": "AWS::RDS::DBInstance"
+   },
+   "Metadata": {
+    "aws:cdk:path": "ProductApiStack-202510150118/DbCredentials-202510150118/Attachment/Resource"
+   }
+  },
+  "ProductDatabase202510150118SubnetGroup90C48D9C": {
+   "Type": "AWS::RDS::DBSubnetGroup",
+   "Properties": {
+    "DBSubnetGroupDescription": "Subnet group for ProductDatabase-202510150118 database",
+    "SubnetIds": [
+     {
+      "Ref": "ProductApiVpc202510150118PrivateSubnet1SubnetAF9DBC2F"
+     },
+     {
+      "Ref": "ProductApiVpc202510150118PrivateSubnet2Subnet4003CE15"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "ProductApiStack-202510150118/ProductDatabase-202510150118/SubnetGroup/Default"
+   }
+  },
+  "ProductDatabase202510150118E7F31009": {
+   "Type": "AWS::RDS::DBInstance",
+   "Properties": {
+    "AllocatedStorage": "100",
+    "CopyTagsToSnapshot": true,
+    "DBInstanceClass": "db.t3.micro",
+    "DBName": "product_api",
+    "DBSubnetGroupName": {
+     "Ref": "ProductDatabase202510150118SubnetGroup90C48D9C"
+    },
+    "DeleteAutomatedBackups": true,
+    "Engine": "mysql",
+    "EngineVersion": "8.0",
+    "MasterUserPassword": {
+     "Fn::Join": [
+      "",
+      [
+       "{{resolve:secretsmanager:",
+       {
+        "Ref": "DbCredentials20251015011895D6720D"
+       },
+       ":SecretString:password::}}"
+      ]
+     ]
+    },
+    "MasterUsername": {
+     "Fn::Join": [
+      "",
+      [
+       "{{resolve:secretsmanager:",
+       {
+        "Ref": "DbCredentials20251015011895D6720D"
+       },
+       ":SecretString:username::}}"
+      ]
+     ]
+    },
+    "StorageType": "gp2",
+    "VPCSecurityGroups": [
+     {
+      "Fn::GetAtt": [
+       "DbSecurityGroup20251015011828BF1E58",
+       "GroupId"
+      ]
+     }
+    ]
+   },
+   "UpdateReplacePolicy": "Delete",
+   "DeletionPolicy": "Delete",
+   "Metadata": {
+    "aws:cdk:path": "ProductApiStack-202510150118/ProductDatabase-202510150118/Resource"
+   }
+  },
+  "ProductApiLambdaRole202510150118AE25F2DF": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "lambda.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     "arn:aws:iam::aws:policy/service-role/AWSLambdaVPCAccessExecutionRole"
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "ProductApiStack-202510150118/ProductApiLambdaRole-202510150118/Resource"
+   }
+  },
+  "ProductApiLambdaRole202510150118DefaultPolicy71E78635": {
+   "Type": "AWS::IAM::Policy",
+   "Properties": {
+    "PolicyDocument": {
+     "Statement": [
+      {
+       "Action": [
+        "bedrock:InvokeModel",
+        "secretsmanager:GetSecretValue"
+       ],
+       "Effect": "Allow",
+       "Resource": [
+        "arn:aws:bedrock:*:*:inference-profile/global.anthropic.claude-sonnet-4-20250514-v1:0",
+        "arn:aws:bedrock:*::foundation-model/anthropic.claude-sonnet-4-20250514-v1:0",
+        {
+         "Ref": "DbCredentials20251015011895D6720D"
+        }
+       ]
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "PolicyName": "ProductApiLambdaRole202510150118DefaultPolicy71E78635",
+    "Roles": [
+     {
+      "Ref": "ProductApiLambdaRole202510150118AE25F2DF"
+     }
+    ]
+   },
+   "Metadata": {
+    "aws:cdk:path": "ProductApiStack-202510150118/ProductApiLambdaRole-202510150118/DefaultPolicy/Resource"
+   }
+  },
+  "ProductApiFunction202510150118BA7E8044": {
+   "Type": "AWS::Lambda::Function",
+   "Properties": {
+    "Code": {
+     "S3Bucket": "cdk-hnb659fds-assets-438431148052-us-east-1",
+     "S3Key": "984f6d42b359c1d389206662c68ecebd3fff1a7fe290cfeb628adc61fda9602e.zip"
+    },
+    "Environment": {
+     "Variables": {
+      "DB_HOST": {
+       "Fn::GetAtt": [
+        "ProductDatabase202510150118E7F31009",
+        "Endpoint.Address"
+       ]
+      },
+      "DB_NAME": "product_api",
+      "DB_CREDENTIALS_SECRET_ARN": {
+       "Ref": "DbCredentials20251015011895D6720D"
+      },
+      "NODE_ENV": "production"
+     }
+    },
+    "Handler": "lambda.handler",
+    "Role": {
+     "Fn::GetAtt": [
+      "ProductApiLambdaRole202510150118AE25F2DF",
+      "Arn"
+     ]
+    },
+    "Runtime": "nodejs18.x",
+    "Timeout": 30,
+    "VpcConfig": {
+     "SecurityGroupIds": [
+      {
+       "Fn::GetAtt": [
+        "LambdaSecurityGroup202510150118AC767FBF",
+        "GroupId"
+       ]
+      }
+     ],
+     "SubnetIds": [
+      {
+       "Ref": "ProductApiVpc202510150118PrivateSubnet1SubnetAF9DBC2F"
+      },
+      {
+       "Ref": "ProductApiVpc202510150118PrivateSubnet2Subnet4003CE15"
+      }
+     ]
+    }
+   },
+   "DependsOn": [
+    "ProductApiLambdaRole202510150118DefaultPolicy71E78635",
+    "ProductApiLambdaRole202510150118AE25F2DF",
+    "ProductApiVpc202510150118PrivateSubnet1DefaultRouteB416E586",
+    "ProductApiVpc202510150118PrivateSubnet1RouteTableAssociation32E3FF7B",
+    "ProductApiVpc202510150118PrivateSubnet2DefaultRouteABD9F4D3",
+    "ProductApiVpc202510150118PrivateSubnet2RouteTableAssociation4363C193"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "ProductApiStack-202510150118/ProductApiFunction-202510150118/Resource",
+    "aws:asset:path": "asset.984f6d42b359c1d389206662c68ecebd3fff1a7fe290cfeb628adc61fda9602e",
+    "aws:asset:is-bundled": false,
+    "aws:asset:property": "Code"
+   }
+  },
+  "ProductApi20251015011864CA4CB2": {
+   "Type": "AWS::ApiGateway::RestApi",
+   "Properties": {
+    "Description": "RESTful API for product specifications",
+    "Name": "Product Specifications API 202510150118"
+   },
+   "Metadata": {
+    "aws:cdk:path": "ProductApiStack-202510150118/ProductApi-202510150118/Resource"
+   }
+  },
+  "ProductApi202510150118CloudWatchRole9A19C222": {
+   "Type": "AWS::IAM::Role",
+   "Properties": {
+    "AssumeRolePolicyDocument": {
+     "Statement": [
+      {
+       "Action": "sts:AssumeRole",
+       "Effect": "Allow",
+       "Principal": {
+        "Service": "apigateway.amazonaws.com"
+       }
+      }
+     ],
+     "Version": "2012-10-17"
+    },
+    "ManagedPolicyArns": [
+     {
+      "Fn::Join": [
+       "",
+       [
+        "arn:",
+        {
+         "Ref": "AWS::Partition"
+        },
+        ":iam::aws:policy/service-role/AmazonAPIGatewayPushToCloudWatchLogs"
+       ]
+      ]
+     }
+    ]
+   },
+   "UpdateReplacePolicy": "Retain",
+   "DeletionPolicy": "Retain",
+   "Metadata": {
+    "aws:cdk:path": "ProductApiStack-202510150118/ProductApi-202510150118/CloudWatchRole/Resource"
+   }
+  },
+  "ProductApi202510150118AccountB414ED8D": {
+   "Type": "AWS::ApiGateway::Account",
+   "Properties": {
+    "CloudWatchRoleArn": {
+     "Fn::GetAtt": [
+      "ProductApi202510150118CloudWatchRole9A19C222",
+      "Arn"
+     ]
+    }
+   },
+   "DependsOn": [
+    "ProductApi20251015011864CA4CB2"
+   ],
+   "UpdateReplacePolicy": "Retain",
+   "DeletionPolicy": "Retain",
+   "Metadata": {
+    "aws:cdk:path": "ProductApiStack-202510150118/ProductApi-202510150118/Account"
+   }
+  },
+  "ProductApi202510150118DeploymentC70A10338b758ad223214c5bde02b87f10b989ad": {
+   "Type": "AWS::ApiGateway::Deployment",
+   "Properties": {
+    "Description": "RESTful API for product specifications",
+    "RestApiId": {
+     "Ref": "ProductApi20251015011864CA4CB2"
+    }
+   },
+   "DependsOn": [
+    "ProductApi202510150118apiOPTIONS501D09F6",
+    "ProductApi202510150118apiF2C67778",
+    "ProductApi202510150118apiv1OPTIONS3990F297",
+    "ProductApi202510150118apiv1productsidGET7EADD51E",
+    "ProductApi202510150118apiv1productsidOPTIONSEC421A4D",
+    "ProductApi202510150118apiv1productsid4FA43B6C",
+    "ProductApi202510150118apiv1productsGET111A6AB3",
+    "ProductApi202510150118apiv1productsOPTIONS9D9A5121",
+    "ProductApi202510150118apiv1products47DF463F",
+    "ProductApi202510150118apiv10B8BA72A",
+    "ProductApi202510150118healthGETE0A77695",
+    "ProductApi202510150118healthOPTIONS150E95AE",
+    "ProductApi202510150118health95D1605C",
+    "ProductApi202510150118OPTIONS93D9FDC4"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "ProductApiStack-202510150118/ProductApi-202510150118/Deployment/Resource",
+    "aws:cdk:do-not-refactor": true
+   }
+  },
+  "ProductApi202510150118DeploymentStageprod3B558DAB": {
+   "Type": "AWS::ApiGateway::Stage",
+   "Properties": {
+    "DeploymentId": {
+     "Ref": "ProductApi202510150118DeploymentC70A10338b758ad223214c5bde02b87f10b989ad"
+    },
+    "RestApiId": {
+     "Ref": "ProductApi20251015011864CA4CB2"
+    },
+    "StageName": "prod"
+   },
+   "DependsOn": [
+    "ProductApi202510150118AccountB414ED8D"
+   ],
+   "Metadata": {
+    "aws:cdk:path": "ProductApiStack-202510150118/ProductApi-202510150118/DeploymentStage.prod/Resource"
+   }
+  },
+  "ProductApi202510150118OPTIONS93D9FDC4": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Fn::GetAtt": [
+      "ProductApi20251015011864CA4CB2",
+      "RootResourceId"
+     ]
+    },
+    "RestApiId": {
+     "Ref": "ProductApi20251015011864CA4CB2"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "ProductApiStack-202510150118/ProductApi-202510150118/Default/OPTIONS/Resource"
+   }
+  },
+  "ProductApi202510150118apiF2C67778": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Fn::GetAtt": [
+      "ProductApi20251015011864CA4CB2",
+      "RootResourceId"
+     ]
+    },
+    "PathPart": "api",
+    "RestApiId": {
+     "Ref": "ProductApi20251015011864CA4CB2"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "ProductApiStack-202510150118/ProductApi-202510150118/Default/api/Resource"
+   }
+  },
+  "ProductApi202510150118apiOPTIONS501D09F6": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "ProductApi202510150118apiF2C67778"
+    },
+    "RestApiId": {
+     "Ref": "ProductApi20251015011864CA4CB2"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "ProductApiStack-202510150118/ProductApi-202510150118/Default/api/OPTIONS/Resource"
+   }
+  },
+  "ProductApi202510150118apiv10B8BA72A": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Ref": "ProductApi202510150118apiF2C67778"
+    },
+    "PathPart": "v1",
+    "RestApiId": {
+     "Ref": "ProductApi20251015011864CA4CB2"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "ProductApiStack-202510150118/ProductApi-202510150118/Default/api/v1/Resource"
+   }
+  },
+  "ProductApi202510150118apiv1OPTIONS3990F297": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "ProductApi202510150118apiv10B8BA72A"
+    },
+    "RestApiId": {
+     "Ref": "ProductApi20251015011864CA4CB2"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "ProductApiStack-202510150118/ProductApi-202510150118/Default/api/v1/OPTIONS/Resource"
+   }
+  },
+  "ProductApi202510150118apiv1products47DF463F": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Ref": "ProductApi202510150118apiv10B8BA72A"
+    },
+    "PathPart": "products",
+    "RestApiId": {
+     "Ref": "ProductApi20251015011864CA4CB2"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "ProductApiStack-202510150118/ProductApi-202510150118/Default/api/v1/products/Resource"
+   }
+  },
+  "ProductApi202510150118apiv1productsOPTIONS9D9A5121": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "ProductApi202510150118apiv1products47DF463F"
+    },
+    "RestApiId": {
+     "Ref": "ProductApi20251015011864CA4CB2"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "ProductApiStack-202510150118/ProductApi-202510150118/Default/api/v1/products/OPTIONS/Resource"
+   }
+  },
+  "ProductApi202510150118apiv1productsGETApiPermissionProductApiStack202510150118ProductApi202510150118B062D101GETapiv1products2EE00BA6": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "ProductApiFunction202510150118BA7E8044",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:us-east-1:438431148052:",
+       {
+        "Ref": "ProductApi20251015011864CA4CB2"
+       },
+       "/",
+       {
+        "Ref": "ProductApi202510150118DeploymentStageprod3B558DAB"
+       },
+       "/GET/api/v1/products"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "ProductApiStack-202510150118/ProductApi-202510150118/Default/api/v1/products/GET/ApiPermission.ProductApiStack202510150118ProductApi202510150118B062D101.GET..api.v1.products"
+   }
+  },
+  "ProductApi202510150118apiv1productsGETApiPermissionTestProductApiStack202510150118ProductApi202510150118B062D101GETapiv1products2128D074": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "ProductApiFunction202510150118BA7E8044",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:us-east-1:438431148052:",
+       {
+        "Ref": "ProductApi20251015011864CA4CB2"
+       },
+       "/test-invoke-stage/GET/api/v1/products"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "ProductApiStack-202510150118/ProductApi-202510150118/Default/api/v1/products/GET/ApiPermission.Test.ProductApiStack202510150118ProductApi202510150118B062D101.GET..api.v1.products"
+   }
+  },
+  "ProductApi202510150118apiv1productsGET111A6AB3": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "NONE",
+    "HttpMethod": "GET",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:aws:apigateway:us-east-1:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "ProductApiFunction202510150118BA7E8044",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "ProductApi202510150118apiv1products47DF463F"
+    },
+    "RestApiId": {
+     "Ref": "ProductApi20251015011864CA4CB2"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "ProductApiStack-202510150118/ProductApi-202510150118/Default/api/v1/products/GET/Resource"
+   }
+  },
+  "ProductApi202510150118apiv1productsid4FA43B6C": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Ref": "ProductApi202510150118apiv1products47DF463F"
+    },
+    "PathPart": "{id}",
+    "RestApiId": {
+     "Ref": "ProductApi20251015011864CA4CB2"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "ProductApiStack-202510150118/ProductApi-202510150118/Default/api/v1/products/{id}/Resource"
+   }
+  },
+  "ProductApi202510150118apiv1productsidOPTIONSEC421A4D": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "ProductApi202510150118apiv1productsid4FA43B6C"
+    },
+    "RestApiId": {
+     "Ref": "ProductApi20251015011864CA4CB2"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "ProductApiStack-202510150118/ProductApi-202510150118/Default/api/v1/products/{id}/OPTIONS/Resource"
+   }
+  },
+  "ProductApi202510150118apiv1productsidGETApiPermissionProductApiStack202510150118ProductApi202510150118B062D101GETapiv1productsid713588D2": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "ProductApiFunction202510150118BA7E8044",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:us-east-1:438431148052:",
+       {
+        "Ref": "ProductApi20251015011864CA4CB2"
+       },
+       "/",
+       {
+        "Ref": "ProductApi202510150118DeploymentStageprod3B558DAB"
+       },
+       "/GET/api/v1/products/*"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "ProductApiStack-202510150118/ProductApi-202510150118/Default/api/v1/products/{id}/GET/ApiPermission.ProductApiStack202510150118ProductApi202510150118B062D101.GET..api.v1.products.{id}"
+   }
+  },
+  "ProductApi202510150118apiv1productsidGETApiPermissionTestProductApiStack202510150118ProductApi202510150118B062D101GETapiv1productsid175A143E": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "ProductApiFunction202510150118BA7E8044",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:us-east-1:438431148052:",
+       {
+        "Ref": "ProductApi20251015011864CA4CB2"
+       },
+       "/test-invoke-stage/GET/api/v1/products/*"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "ProductApiStack-202510150118/ProductApi-202510150118/Default/api/v1/products/{id}/GET/ApiPermission.Test.ProductApiStack202510150118ProductApi202510150118B062D101.GET..api.v1.products.{id}"
+   }
+  },
+  "ProductApi202510150118apiv1productsidGET7EADD51E": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "NONE",
+    "HttpMethod": "GET",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:aws:apigateway:us-east-1:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "ProductApiFunction202510150118BA7E8044",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "ProductApi202510150118apiv1productsid4FA43B6C"
+    },
+    "RestApiId": {
+     "Ref": "ProductApi20251015011864CA4CB2"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "ProductApiStack-202510150118/ProductApi-202510150118/Default/api/v1/products/{id}/GET/Resource"
+   }
+  },
+  "ProductApi202510150118health95D1605C": {
+   "Type": "AWS::ApiGateway::Resource",
+   "Properties": {
+    "ParentId": {
+     "Fn::GetAtt": [
+      "ProductApi20251015011864CA4CB2",
+      "RootResourceId"
+     ]
+    },
+    "PathPart": "health",
+    "RestApiId": {
+     "Ref": "ProductApi20251015011864CA4CB2"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "ProductApiStack-202510150118/ProductApi-202510150118/Default/health/Resource"
+   }
+  },
+  "ProductApi202510150118healthOPTIONS150E95AE": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "ApiKeyRequired": false,
+    "AuthorizationType": "NONE",
+    "HttpMethod": "OPTIONS",
+    "Integration": {
+     "IntegrationResponses": [
+      {
+       "ResponseParameters": {
+        "method.response.header.Access-Control-Allow-Headers": "'Content-Type,X-Amz-Date,Authorization,X-Api-Key'",
+        "method.response.header.Access-Control-Allow-Origin": "'*'",
+        "method.response.header.Access-Control-Allow-Methods": "'OPTIONS,GET,PUT,POST,DELETE,PATCH,HEAD'"
+       },
+       "StatusCode": "204"
+      }
+     ],
+     "RequestTemplates": {
+      "application/json": "{ statusCode: 200 }"
+     },
+     "Type": "MOCK"
+    },
+    "MethodResponses": [
+     {
+      "ResponseParameters": {
+       "method.response.header.Access-Control-Allow-Headers": true,
+       "method.response.header.Access-Control-Allow-Origin": true,
+       "method.response.header.Access-Control-Allow-Methods": true
+      },
+      "StatusCode": "204"
+     }
+    ],
+    "ResourceId": {
+     "Ref": "ProductApi202510150118health95D1605C"
+    },
+    "RestApiId": {
+     "Ref": "ProductApi20251015011864CA4CB2"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "ProductApiStack-202510150118/ProductApi-202510150118/Default/health/OPTIONS/Resource"
+   }
+  },
+  "ProductApi202510150118healthGETApiPermissionProductApiStack202510150118ProductApi202510150118B062D101GEThealth609FA5D5": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "ProductApiFunction202510150118BA7E8044",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:us-east-1:438431148052:",
+       {
+        "Ref": "ProductApi20251015011864CA4CB2"
+       },
+       "/",
+       {
+        "Ref": "ProductApi202510150118DeploymentStageprod3B558DAB"
+       },
+       "/GET/health"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "ProductApiStack-202510150118/ProductApi-202510150118/Default/health/GET/ApiPermission.ProductApiStack202510150118ProductApi202510150118B062D101.GET..health"
+   }
+  },
+  "ProductApi202510150118healthGETApiPermissionTestProductApiStack202510150118ProductApi202510150118B062D101GEThealthABA5596B": {
+   "Type": "AWS::Lambda::Permission",
+   "Properties": {
+    "Action": "lambda:InvokeFunction",
+    "FunctionName": {
+     "Fn::GetAtt": [
+      "ProductApiFunction202510150118BA7E8044",
+      "Arn"
+     ]
+    },
+    "Principal": "apigateway.amazonaws.com",
+    "SourceArn": {
+     "Fn::Join": [
+      "",
+      [
+       "arn:aws:execute-api:us-east-1:438431148052:",
+       {
+        "Ref": "ProductApi20251015011864CA4CB2"
+       },
+       "/test-invoke-stage/GET/health"
+      ]
+     ]
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "ProductApiStack-202510150118/ProductApi-202510150118/Default/health/GET/ApiPermission.Test.ProductApiStack202510150118ProductApi202510150118B062D101.GET..health"
+   }
+  },
+  "ProductApi202510150118healthGETE0A77695": {
+   "Type": "AWS::ApiGateway::Method",
+   "Properties": {
+    "AuthorizationType": "NONE",
+    "HttpMethod": "GET",
+    "Integration": {
+     "IntegrationHttpMethod": "POST",
+     "Type": "AWS_PROXY",
+     "Uri": {
+      "Fn::Join": [
+       "",
+       [
+        "arn:aws:apigateway:us-east-1:lambda:path/2015-03-31/functions/",
+        {
+         "Fn::GetAtt": [
+          "ProductApiFunction202510150118BA7E8044",
+          "Arn"
+         ]
+        },
+        "/invocations"
+       ]
+      ]
+     }
+    },
+    "ResourceId": {
+     "Ref": "ProductApi202510150118health95D1605C"
+    },
+    "RestApiId": {
+     "Ref": "ProductApi20251015011864CA4CB2"
+    }
+   },
+   "Metadata": {
+    "aws:cdk:path": "ProductApiStack-202510150118/ProductApi-202510150118/Default/health/GET/Resource"
+   }
+  },
+  "CDKMetadata": {
+   "Type": "AWS::CDK::Metadata",
+   "Properties": {
+    "Analytics": "v2:deflate64:H4sIAAAAAAAA/31SwU7DMAz9Fu5ZQOULug3QDkDVol2Rm5pi1iZV7Gyaqv47arqtEyBOfn5+ybOdJDpJ7vTdDRx4YardoqFS94WA2Sk48HuPJtH9tjNq9WG32UploWzIFKG0KCM3o9wFwTcoG5z5mUuZnSEQcvYiHsHDJhvDC8gTCB7gqDJPexCcL95YQW/xIpg6OWWpCJjPFq2oAk3wJMcn70IXe/iX2NjaI/OgGI1H4RYs1Oh1X8T8pB/RFN7A1yhXfhfBz8qgfMW6X4NACYwbywLWoJpGunSzXv4iztJBEbS6z920zBgz15CJ009oUA20ZQW6fwzWnBd7jTP0LTGTs4Pi+3dgRmGdjkHxvV4Gs0NZAqOCjuppn7rPkSXtKPrOMDXGBStqjV3jjuf5r7JCoJ5ePoIc2QVvMF7/jPLpqrF4QufqySTiYbiiA4tr/1L9KGXe7alCH23iZKM92Xo88xqkCzIo6yrUX3y7TxIdP/sXEy18sEIt6nyK3wwbGHwJAwAA"
+   },
+   "Metadata": {
+    "aws:cdk:path": "ProductApiStack-202510150118/CDKMetadata/Default"
+   }
+  }
+ },
+ "Outputs": {
+  "ProductApi202510150118Endpoint8FEC72C3": {
+   "Value": {
+    "Fn::Join": [
+     "",
+     [
+      "https://",
+      {
+       "Ref": "ProductApi20251015011864CA4CB2"
+      },
+      ".execute-api.us-east-1.",
+      {
+       "Ref": "AWS::URLSuffix"
+      },
+      "/",
+      {
+       "Ref": "ProductApi202510150118DeploymentStageprod3B558DAB"
+      },
+      "/"
+     ]
+    ]
+   }
+  },
+  "ApiUrl": {
+   "Value": {
+    "Fn::Join": [
+     "",
+     [
+      "https://",
+      {
+       "Ref": "ProductApi20251015011864CA4CB2"
+      },
+      ".execute-api.us-east-1.",
+      {
+       "Ref": "AWS::URLSuffix"
+      },
+      "/",
+      {
+       "Ref": "ProductApi202510150118DeploymentStageprod3B558DAB"
+      },
+      "/"
+     ]
+    ]
+   }
+  },
+  "DatabaseEndpoint": {
+   "Value": {
+    "Fn::GetAtt": [
+     "ProductDatabase202510150118E7F31009",
+     "Endpoint.Address"
+    ]
+   }
+  },
+  "ApiDocumentation": {
+   "Value": {
+    "Fn::Join": [
+     "",
+     [
+      "https://",
+      {
+       "Ref": "ProductApi20251015011864CA4CB2"
+      },
+      ".execute-api.us-east-1.",
+      {
+       "Ref": "AWS::URLSuffix"
+      },
+      "/",
+      {
+       "Ref": "ProductApi202510150118DeploymentStageprod3B558DAB"
+      },
+      "/api-docs"
+     ]
+    ]
+   }
+  }
+ },
+ "Parameters": {
+  "BootstrapVersion": {
+   "Type": "AWS::SSM::Parameter::Value<String>",
+   "Default": "/cdk-bootstrap/hnb659fds/version",
+   "Description": "Version of the CDK Bootstrap resources in this environment, automatically retrieved from SSM Parameter Store. [cdk:skip]"
+  }
+ },
+ "Rules": {
+  "CheckBootstrapVersion": {
+   "Assertions": [
+    {
+     "Assert": {
+      "Fn::Not": [
+       {
+        "Fn::Contains": [
+         [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+         ],
+         {
+          "Ref": "BootstrapVersion"
+         }
+        ]
+       }
+      ]
+     },
+     "AssertDescription": "CDK bootstrap stack version 6 required. Please run 'cdk bootstrap' with a recent version of the CDK CLI."
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "product-api-lambda",
+  "version": "1.0.0",
+  "description": "Lambda function for Product API",
+  "main": "lambda.js",
+  "dependencies": {
+    "mysql2": "^3.6.0",
+    "@aws-sdk/client-secrets-manager": "^3.400.0"
+  }
+}
